@@ -126,6 +126,16 @@ def update_buffer():
             buffer["sentence"] += (" " if buffer["sentence"] else "") + buffer["current_word"]
             buffer["current_word"] = ""
 
+    elif action == "backspace":
+        if buffer["current_word"]:
+            buffer["current_word"] = buffer["current_word"][:-1]
+        elif buffer["history"]:
+            last = buffer["history"].pop()
+            # Remove last word from sentence
+            words = buffer["sentence"].rsplit(" ", 1)
+            buffer["sentence"] = words[0] if len(words) > 1 else ""
+            buffer["current_word"] = last[:-1]   # restore minus one char
+
     return jsonify(buffer)
 
 
