@@ -55,6 +55,25 @@ transform = transforms.Compose([
                          [0.229, 0.224, 0.225]),
 ])
 
+# ── GPT-2 for next-word suggestion ───────────────────────────────────────────
+gpt2_model = None
+gpt2_tokenizer = None
+
+def load_gpt2():
+    global gpt2_model, gpt2_tokenizer
+    try:
+        from transformers import GPT2LMHeadModel, GPT2Tokenizer
+        print("[INFO] Loading DistilGPT-2 …")
+        gpt2_tokenizer = GPT2Tokenizer.from_pretrained("distilgpt2")
+        gpt2_model = GPT2LMHeadModel.from_pretrained("distilgpt2")
+        gpt2_model.eval()
+        print("[INFO] DistilGPT-2 loaded ✓")
+    except Exception as e:
+        print(f"[WARN] Could not load GPT-2: {e}")
+
+# Load GPT-2 in background so server starts fast
+threading.Thread(target=load_gpt2, daemon=True).start()
+
 # ── Buffer state ──────────────────────────────────────────────────────────────
 buffer = {
     "current_word": "",
