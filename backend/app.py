@@ -100,6 +100,12 @@ def predict():
     })
 
 
+@app.route("/buffer", methods=["GET"])
+def get_buffer():
+    """Return current buffer state."""
+    return jsonify(buffer)
+
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
