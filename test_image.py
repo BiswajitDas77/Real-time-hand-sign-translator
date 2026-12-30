@@ -5,14 +5,15 @@ Usage:
     python test_image.py path/to/image.jpg   # direct path
 """
 
-import sys, json
+import os, sys, json
 import torch
 from torchvision import models, transforms
 from PIL import Image
 
 # ── Config ────────────────────────────────────────────────────────────────────
-MODEL_PATH = r"D:\Hand sign last\asl_mobilenetv2_best.pth"
-IDX_PATH   = r"D:\Hand sign last\class_indices.json"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth")
+IDX_PATH   = os.path.join(BASE_DIR, "class_indices.json")
 IMG_SIZE   = 224
 
 # ── Load class names ──────────────────────────────────────────────────────────
