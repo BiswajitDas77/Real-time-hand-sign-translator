@@ -24,8 +24,8 @@ CORS(app)
 
 # ── Paths ─────────────────────────────────────────────────────────────────────
 BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth")
-IDX_PATH   = os.path.join(BASE_DIR, "class_indices.json")
+MODEL_PATH = os.getenv("ASL_MODEL_PATH", os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth"))
+IDX_PATH   = os.getenv("ASL_CLASS_INDEX_PATH", os.path.join(BASE_DIR, "class_indices.json"))
 
 # ── Device ────────────────────────────────────────────────────────────────────
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
