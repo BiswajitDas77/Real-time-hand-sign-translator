@@ -111,6 +111,9 @@ def predict():
     data = get_json_body()
     img_b64 = data.get("image", "")
 
+    if not isinstance(img_b64, str) or not img_b64:
+        return jsonify({"error": "No image"}), 400
+
     # Strip data-url prefix if present
     if "," in img_b64:
         img_b64 = img_b64.split(",", 1)[1]
