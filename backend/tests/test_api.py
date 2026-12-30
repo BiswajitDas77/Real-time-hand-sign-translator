@@ -12,3 +12,8 @@ def test_buffer_round_trip(client):
 def test_predict_rejects_missing_and_bad_images(client):
     assert client.post("/predict", json={}).status_code == 400
     assert client.post("/predict", json={"image": "abc"}).status_code == 400
+
+
+def test_non_object_body_is_handled(client):
+    assert client.post("/buffer", json=[1, 2]).status_code == 200
+    assert client.post("/predict", data="not json").status_code == 400
