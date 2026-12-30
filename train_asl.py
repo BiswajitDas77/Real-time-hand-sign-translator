@@ -15,7 +15,8 @@ from tensorflow import keras
 from tensorflow.keras import layers, mixed_precision
 
 # ── Config ────────────────────────────────────────────────────────────────────
-TRAIN_DIR   = r"D:\Hand sign last\Train"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TRAIN_DIR   = os.getenv("ASL_TRAIN_DIR", os.path.join(BASE_DIR, "Train"))
 IMG_SIZE    = 224
 BATCH_SIZE  = 32          # 32 is safer for 6 GB VRAM at 224×224
 EPOCHS_HEAD = 5           # train only the head first
@@ -25,8 +26,8 @@ LR_FINE     = 1e-4
 VAL_SPLIT   = 0.15
 TARGET_ACC  = 0.95        # stop when val_accuracy >= this
 PATIENCE    = 3           # early-stop patience (no improvement)
-SAVE_PATH   = r"D:\Hand sign last\asl_mobilenetv2_best.keras"
-IDX_PATH    = r"D:\Hand sign last\class_indices.json"
+SAVE_PATH   = os.path.join(BASE_DIR, "asl_mobilenetv2_best.keras")
+IDX_PATH    = os.path.join(BASE_DIR, "class_indices.json")
 
 # ── Mixed precision (fp16) for speed ─────────────────────────────────────────
 policy = mixed_precision.Policy("mixed_float16")
