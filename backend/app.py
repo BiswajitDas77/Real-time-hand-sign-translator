@@ -36,6 +36,17 @@ idx_to_class = {v: k for k, v in class_to_idx.items()}
 NUM_CLASSES = len(idx_to_class)
 print(f"[INFO] Classes: {NUM_CLASSES}")
 
+# ── Load ASL model ────────────────────────────────────────────────────────────
+asl_model = models.mobilenet_v2(weights=None)
+asl_model.classifier = nn.Sequential(
+    nn.Dropout(0.3),
+    nn.Linear(asl_model.last_channel, NUM_CLASSES),
+)
+asl_model.load_state_dict(torch.load(MODEL_PATH, map_location=device, weights_only=True))
+asl_model = asl_model.to(device)
+asl_model.eval()
+print("[INFO] ASL model loaded ✓")
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
