@@ -229,7 +229,10 @@ def speak():
                 tmp.close()
                 tts_engine.save_to_file(text, tmp.name)
                 tts_engine.runAndWait()
-            return send_file(tmp.name, mimetype="audio/wav",
+            with open(tmp.name, "rb") as f:
+                audio = io.BytesIO(f.read())
+            os.remove(tmp.name)
+            return send_file(audio, mimetype="audio/wav",
                              as_attachment=False, download_name="speech.wav")
         except Exception as e:
             return jsonify({"error": f"TTS failed: {e}", "fallback": "browser"}), 500
