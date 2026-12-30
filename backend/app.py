@@ -227,7 +227,7 @@ def speak():
     """TTS — returns a WAV file."""
     data = get_json_body()
     text = data.get("text", "")
-    if not text:
+    if not isinstance(text, str) or not text.strip():
         return jsonify({"error": "No text"}), 400
 
     # Try pyttsx3 to save to file
