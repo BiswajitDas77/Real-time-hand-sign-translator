@@ -42,3 +42,12 @@ Place these in the project root, or set the environment variables:
 `POST /speak` with `{"text": "..."}` returns WAV audio.
 
 `GET /health` reports the device, class count and model readiness.
+
+
+## Tests
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+pytest
+```
