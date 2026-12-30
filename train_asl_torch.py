@@ -15,7 +15,8 @@ from torchvision import datasets, models, transforms
 from tqdm import tqdm
 
 # ── Config ────────────────────────────────────────────────────────────────────
-TRAIN_DIR   = r"D:\Hand sign last\Train"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+TRAIN_DIR   = os.getenv("ASL_TRAIN_DIR", os.path.join(BASE_DIR, "Train"))
 IMG_SIZE    = 224
 BATCH_SIZE  = 64           # fp16 on RTX 4050 handles 64 fine
 EPOCHS_HEAD = 5            # freeze base, train classifier
@@ -25,8 +26,8 @@ LR_FINE     = 1e-4
 VAL_SPLIT   = 0.15
 TARGET_ACC  = 0.95
 PATIENCE    = 3
-SAVE_PATH   = r"D:\Hand sign last\asl_mobilenetv2_best.pth"
-IDX_PATH    = r"D:\Hand sign last\class_indices.json"
+SAVE_PATH   = os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth")
+IDX_PATH    = os.path.join(BASE_DIR, "class_indices.json")
 NUM_WORKERS = 0   # Windows: must be 0 without __main__ guard
 
 # ── Device ────────────────────────────────────────────────────────────────────
