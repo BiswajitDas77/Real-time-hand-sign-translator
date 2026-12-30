@@ -48,11 +48,14 @@ asl_model.eval()
 print("[INFO] ASL model loaded ✓")
 
 # ── Image transform ──────────────────────────────────────────────────────────
+IMAGE_SIZE = (224, 224)
+IMAGENET_MEAN = [0.485, 0.456, 0.406]
+IMAGENET_STD = [0.229, 0.224, 0.225]
+
 transform = transforms.Compose([
-    transforms.Resize((224, 224)),
+    transforms.Resize(IMAGE_SIZE),
     transforms.ToTensor(),
-    transforms.Normalize([0.485, 0.456, 0.406],
-                         [0.229, 0.224, 0.225]),
+    transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD),
 ])
 
 # ── GPT-2 for next-word suggestion ───────────────────────────────────────────
