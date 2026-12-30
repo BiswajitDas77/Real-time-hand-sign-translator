@@ -3,7 +3,7 @@
 Translates American Sign Language hand signs from a webcam into text.
 
 - **Backend:** Flask, PyTorch (MobileNetV2), DistilGPT-2 next-word suggestions, pyttsx3 speech
-- **Frontend:** React, Vite, Tailwind CSS, react-webcam (not yet in this repository)
+- **Frontend:** React, Vite, Tailwind CSS, react-webcam, in `frontend/`
 
 The first suggestions can take a few seconds while DistilGPT-2 loads in the background.
 
@@ -18,6 +18,19 @@ pip install -r requirements.txt
 python app.py
 ```
 
+
+## Frontend
+
+Needs Node.js 22.13 or newer. With the backend running:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173. Press Enter to commit a letter and Space to finish a word.
+Set `VITE_API_URL` if the backend is not at `http://127.0.0.1:5000`.
 
 ## Model files
 
