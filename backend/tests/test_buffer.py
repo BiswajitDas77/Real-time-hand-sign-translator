@@ -27,3 +27,14 @@ def test_space_builds_sentence():
     ops.space(buf)
     assert buf["sentence"] == "HI THERE"
     assert buf["history"] == ["HI", "THERE"]
+
+
+def test_backspace_restores_previous_word():
+    buf = ops.new_buffer()
+    ops.append(buf, "HI")
+    ops.space(buf)
+    ops.backspace(buf)
+    assert buf == {"current_word": "H", "sentence": "", "history": []}
+    ops.backspace(buf)
+    ops.backspace(buf)
+    assert buf["current_word"] == ""
