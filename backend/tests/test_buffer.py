@@ -38,3 +38,11 @@ def test_backspace_restores_previous_word():
     ops.backspace(buf)
     ops.backspace(buf)
     assert buf["current_word"] == ""
+
+
+def test_clear_resets_everything():
+    buf = ops.new_buffer()
+    ops.append(buf, "A")
+    ops.space(buf)
+    ops.clear(buf)
+    assert buf == ops.new_buffer()
