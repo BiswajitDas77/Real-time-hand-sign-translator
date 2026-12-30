@@ -13,3 +13,15 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
 ```
+
+
+## Model files
+
+Place these in the project root, or set the environment variables:
+
+| File | Variable |
+| --- | --- |
+| `asl_mobilenetv2_best.pth` | `ASL_MODEL_PATH` |
+| `class_indices.json` | `ASL_CLASS_INDEX_PATH` |
+
+`HOST` and `PORT` default to `0.0.0.0` and `5000`.
