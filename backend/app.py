@@ -114,6 +114,13 @@ def get_json_body():
 
 # ── Routes ────────────────────────────────────────────────────────────────────
 
+def decode_image(img_b64):
+    """Decode a base64 string or data URL into an RGB image."""
+    if "," in img_b64:
+        img_b64 = img_b64.split(",", 1)[1]
+    return Image.open(io.BytesIO(base64.b64decode(img_b64))).convert("RGB")
+
+
 @app.route("/predict", methods=["POST"])
 def predict():
     """Accept a base64-encoded image, return predicted letter + confidence."""
@@ -123,13 +130,8 @@ def predict():
     if not isinstance(img_b64, str) or not img_b64:
         return jsonify({"error": "No image"}), 400
 
-    # Strip data-url prefix if present
-    if "," in img_b64:
-        img_b64 = img_b64.split(",", 1)[1]
-
     try:
-        img_bytes = base64.b64decode(img_b64)
-        img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+        img = decode_image(img_b64)
     except Exception as e:
         return jsonify({"error": f"Bad image: {e}"}), 400
 
