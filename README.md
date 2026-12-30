@@ -55,3 +55,16 @@ cd backend
 pip install -r requirements-dev.txt
 pytest
 ```
+
+
+## Training and testing the model
+
+Put the dataset in `Train/` (one folder per class), or set `ASL_TRAIN_DIR`.
+
+```bash
+pip install -r requirements-train.txt
+python train_asl_torch.py        # trains the model the backend uses
+python test_image.py photo.jpg   # predict a single image
+```
+
+`train_asl.py` is a TensorFlow alternative. `notebooks/` holds an earlier custom CNN experiment.
