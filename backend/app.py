@@ -129,9 +129,9 @@ def predict():
         out = asl_model(tensor)
         probs = torch.softmax(out, dim=1)[0]
 
-    top5_vals, top5_idx = probs.topk(5)
+    top5_vals, top5_idx = probs.topk(min(5, NUM_CLASSES))
     predictions = []
-    for i in range(5):
+    for i in range(len(top5_idx)):
         predictions.append({
             "letter": idx_to_class[top5_idx[i].item()],
             "confidence": round(top5_vals[i].item() * 100, 2),
