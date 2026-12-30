@@ -136,6 +136,11 @@ def update_buffer():
             buffer["sentence"] = words[0] if len(words) > 1 else ""
             buffer["current_word"] = last[:-1]   # restore minus one char
 
+    elif action == "clear":
+        buffer["current_word"] = ""
+        buffer["sentence"] = ""
+        buffer["history"] = []
+
     return jsonify(buffer)
 
 
