@@ -103,6 +103,7 @@ threading.Thread(target=init_tts, daemon=True).start()
 
 # ── Buffer state ──────────────────────────────────────────────────────────────
 buffer = buffer_ops.new_buffer()
+buffer_lock = threading.Lock()
 
 def get_json_body():
     """Return the request body as a dict, or an empty dict if it is not one."""
@@ -168,14 +169,15 @@ def update_buffer():
     data = get_json_body()
     action = data.get("action", "")
 
-    if action == "append":
-        buffer_ops.append(buffer, data.get("letter", ""))
-    elif action == "space":
-        buffer_ops.space(buffer)
-    elif action == "backspace":
-        buffer_ops.backspace(buffer)
-    elif action == "clear":
-        buffer_ops.clear(buffer)
+    with buffer_lock:
+        if action == "append":
+            buffer_ops.append(buffer, data.get("letter", ""))
+        elif action == "space":
+            buffer_ops.space(buffer)
+        elif action == "backspace":
+            buffer_ops.backspace(buffer)
+        elif action == "clear":
+            buffer_ops.clear(buffer)
 
     return jsonify(buffer)
 
