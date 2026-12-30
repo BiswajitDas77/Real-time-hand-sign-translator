@@ -16,6 +16,8 @@ from PIL import Image
 from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 
+import buffer as buffer_ops
+
 # ── App ───────────────────────────────────────────────────────────────────────
 app = Flask(__name__)
 CORS(app)
@@ -100,11 +102,7 @@ def init_tts():
 threading.Thread(target=init_tts, daemon=True).start()
 
 # ── Buffer state ──────────────────────────────────────────────────────────────
-buffer = {
-    "current_word": "",
-    "sentence": "",
-    "history": [],          # list of completed words
-}
+buffer = buffer_ops.new_buffer()
 
 def get_json_body():
     """Return the request body as a dict, or an empty dict if it is not one."""
@@ -171,30 +169,13 @@ def update_buffer():
     action = data.get("action", "")
 
     if action == "append":
-        letter = data.get("letter", "")
-        if isinstance(letter, str) and letter and letter not in ("Nothing", "Space"):
-            buffer["current_word"] += letter
-
+        buffer_ops.append(buffer, data.get("letter", ""))
     elif action == "space":
-        if buffer["current_word"]:
-            buffer["history"].append(buffer["current_word"])
-            buffer["sentence"] += (" " if buffer["sentence"] else "") + buffer["current_word"]
-            buffer["current_word"] = ""
-
+        buffer_ops.space(buffer)
     elif action == "backspace":
-        if buffer["current_word"]:
-            buffer["current_word"] = buffer["current_word"][:-1]
-        elif buffer["history"]:
-            last = buffer["history"].pop()
-            # Remove last word from sentence
-            words = buffer["sentence"].rsplit(" ", 1)
-            buffer["sentence"] = words[0] if len(words) > 1 else ""
-            buffer["current_word"] = last[:-1]   # restore minus one char
-
+        buffer_ops.backspace(buffer)
     elif action == "clear":
-        buffer["current_word"] = ""
-        buffer["sentence"] = ""
-        buffer["history"] = []
+        buffer_ops.clear(buffer)
 
     return jsonify(buffer)
 
