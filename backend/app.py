@@ -29,6 +29,13 @@ IDX_PATH   = os.path.join(BASE_DIR, "class_indices.json")
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print(f"[INFO] Device: {device}")
 
+# ── Load class map ────────────────────────────────────────────────────────────
+with open(IDX_PATH) as f:
+    class_to_idx = json.load(f)
+idx_to_class = {v: k for k, v in class_to_idx.items()}
+NUM_CLASSES = len(idx_to_class)
+print(f"[INFO] Classes: {NUM_CLASSES}")
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
