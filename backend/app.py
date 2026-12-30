@@ -97,12 +97,18 @@ buffer = {
     "history": [],          # list of completed words
 }
 
+def get_json_body():
+    """Return the request body as a dict, or an empty dict if it is not one."""
+    data = request.get_json(force=True, silent=True)
+    return data if isinstance(data, dict) else {}
+
+
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 @app.route("/predict", methods=["POST"])
 def predict():
     """Accept a base64-encoded image, return predicted letter + confidence."""
-    data = request.get_json(force=True)
+    data = get_json_body()
     img_b64 = data.get("image", "")
 
     # Strip data-url prefix if present
@@ -147,7 +153,7 @@ def update_buffer():
     Actions: append, space, backspace, clear
     Body:  { "action": "append", "letter": "A" }
     """
-    data = request.get_json(force=True)
+    data = get_json_body()
     action = data.get("action", "")
 
     if action == "append":
@@ -185,7 +191,7 @@ def suggest():
     if gpt2_model is None or gpt2_tokenizer is None:
         return jsonify({"suggestions": [], "status": "model_loading"})
 
-    data = request.get_json(force=True)
+    data = get_json_body()
     text = data.get("text", buffer["sentence"])
     if not text.strip():
         return jsonify({"suggestions": []})
@@ -216,7 +222,7 @@ def suggest():
 @app.route("/speak", methods=["POST"])
 def speak():
     """TTS — returns a WAV file."""
-    data = request.get_json(force=True)
+    data = get_json_body()
     text = data.get("text", "")
     if not text:
         return jsonify({"error": "No text"}), 400
