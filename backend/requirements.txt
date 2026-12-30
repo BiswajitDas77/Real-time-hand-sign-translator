@@ -5,4 +5,3 @@ torchvision
 Pillow
 transformers
 pyttsx3
-opencv-python
