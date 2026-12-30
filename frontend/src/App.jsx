@@ -34,6 +34,16 @@ function App() {
     return () => clearInterval(intervalId);
   }, [captureAndPredict]);
 
+  // Fetch suggestions
+  const fetchSuggestions = async (text) => {
+    try {
+      const res = await axios.post(`${API_URL}/suggest`, { text });
+      setSuggestions(res.data.suggestions || []);
+    } catch (err) {
+      console.error("Suggestion error:", err);
+    }
+  };
+
   // Buffer operations
   const updateBuffer = async (action, letter = '') => {
     try {
@@ -76,16 +86,6 @@ function App() {
       // Do nothing
     } else {
       updateBuffer('append', predictedLetter);
-    }
-  };
-
-  // Fetch suggestions
-  const fetchSuggestions = async (text) => {
-    try {
-      const res = await axios.post(`${API_URL}/suggest`, { text });
-      setSuggestions(res.data.suggestions || []);
-    } catch (err) {
-      console.error("Suggestion error:", err);
     }
   };
 
