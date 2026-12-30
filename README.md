@@ -27,6 +27,17 @@ The first suggestions can take a few seconds while DistilGPT-2 loads in the back
 | 💡 Suggestions | Offers next words using DistilGPT-2 |
 | 🔊 Speech | Reads the sentence aloud |
 
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+    A[Webcam] --> B[React app]
+    B -->|/predict| C[MobileNetV2]
+    B -->|/buffer| D[Sentence buffer]
+    B -->|/suggest| E[DistilGPT-2]
+    B -->|/speak| F[Text to speech]
+```
+
 ## Setup
 
 ```bash
