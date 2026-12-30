@@ -17,3 +17,7 @@ def test_predict_rejects_missing_and_bad_images(client):
 def test_non_object_body_is_handled(client):
     assert client.post("/buffer", json=[1, 2]).status_code == 200
     assert client.post("/predict", data="not json").status_code == 400
+
+
+def test_speak_rejects_blank_text(client):
+    assert client.post("/speak", json={"text": "   "}).status_code == 400
