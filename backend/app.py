@@ -25,6 +25,10 @@ BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL_PATH = os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth")
 IDX_PATH   = os.path.join(BASE_DIR, "class_indices.json")
 
+# ── Device ────────────────────────────────────────────────────────────────────
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print(f"[INFO] Device: {device}")
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
