@@ -1,4 +1,4 @@
-import React, { useRef, useState, useCallback, useEffect } from 'react';
+import { useRef, useState, useCallback, useEffect } from 'react';
 import Webcam from 'react-webcam';
 import axios from 'axios';
 import { Play, Delete, RotateCcw, Space } from 'lucide-react';
@@ -11,7 +11,7 @@ function App() {
   const [confidence, setConfidence] = useState(0);
   const [buffer, setBuffer] = useState({ current_word: '', sentence: '', history: [] });
   const [suggestions, setSuggestions] = useState([]);
-  const [isPredicting, setIsPredicting] = useState(true);
+  const [isPredicting] = useState(true);
 
   // Poll for sign language prediction
   const captureAndPredict = useCallback(async () => {
