@@ -38,6 +38,16 @@ flowchart LR
     B -->|/speak| F[Text to speech]
 ```
 
+## 📁 Project structure
+
+```text
+├── backend/            Flask API and tests
+├── frontend/           React app
+├── notebooks/          Earlier CNN experiment
+├── train_asl_torch.py  Model training
+└── test_image.py       Single image prediction
+```
+
 ## Setup
 
 ```bash
