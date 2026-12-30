@@ -16,3 +16,13 @@ def space(buf):
         buf["history"].append(word)
         buf["sentence"] += (" " if buf["sentence"] else "") + word
         buf["current_word"] = ""
+
+
+def backspace(buf):
+    if buf["current_word"]:
+        buf["current_word"] = buf["current_word"][:-1]
+    elif buf["history"]:
+        last = buf["history"].pop()
+        words = buf["sentence"].rsplit(" ", 1)
+        buf["sentence"] = words[0] if len(words) > 1 else ""
+        buf["current_word"] = last[:-1]  # restore minus one char
