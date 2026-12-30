@@ -8,7 +8,7 @@ Endpoints:
     POST /speak        – text-to-speech (returns wav audio)
 """
 
-import io, os, json, base64, tempfile, threading
+import io, os, json, base64, tempfile, threading, logging
 import torch
 import torch.nn as nn
 from torchvision import models, transforms
@@ -17,6 +17,9 @@ from flask import Flask, request, jsonify, send_file
 from flask_cors import CORS
 
 import buffer as buffer_ops
+
+logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
+log = logging.getLogger(__name__)
 
 # ── App ───────────────────────────────────────────────────────────────────────
 app = Flask(__name__)
@@ -29,14 +32,14 @@ IDX_PATH   = os.getenv("ASL_CLASS_INDEX_PATH", os.path.join(BASE_DIR, "class_ind
 
 # ── Device ────────────────────────────────────────────────────────────────────
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-print(f"[INFO] Device: {device}")
+log.info(f"Device: {device}")
 
 # ── Load class map ────────────────────────────────────────────────────────────
 with open(IDX_PATH) as f:
     class_to_idx = json.load(f)
 idx_to_class = {v: k for k, v in class_to_idx.items()}
 NUM_CLASSES = len(idx_to_class)
-print(f"[INFO] Classes: {NUM_CLASSES}")
+log.info(f"Classes: {NUM_CLASSES}")
 
 # ── Load ASL model ────────────────────────────────────────────────────────────
 asl_model = models.mobilenet_v2(weights=None)
@@ -47,7 +50,7 @@ asl_model.classifier = nn.Sequential(
 asl_model.load_state_dict(torch.load(MODEL_PATH, map_location=device, weights_only=True))
 asl_model = asl_model.to(device)
 asl_model.eval()
-print("[INFO] ASL model loaded ✓")
+log.info("ASL model loaded ✓")
 
 # ── Image transform ──────────────────────────────────────────────────────────
 IMAGE_SIZE = (224, 224)
@@ -72,13 +75,13 @@ def load_gpt2():
     global gpt2_model, gpt2_tokenizer
     try:
         from transformers import GPT2LMHeadModel, GPT2Tokenizer
-        print("[INFO] Loading DistilGPT-2 …")
+        log.info("Loading DistilGPT-2 …")
         gpt2_tokenizer = GPT2Tokenizer.from_pretrained(GPT2_NAME)
         gpt2_model = GPT2LMHeadModel.from_pretrained(GPT2_NAME)
         gpt2_model.eval()
-        print("[INFO] DistilGPT-2 loaded ✓")
+        log.info("DistilGPT-2 loaded ✓")
     except Exception as e:
-        print(f"[WARN] Could not load GPT-2: {e}")
+        log.warning(f"Could not load GPT-2: {e}")
 
 # Load GPT-2 in background so server starts fast
 threading.Thread(target=load_gpt2, daemon=True).start()
@@ -95,9 +98,9 @@ def init_tts():
         import pyttsx3
         tts_engine = pyttsx3.init()
         tts_engine.setProperty("rate", TTS_RATE)
-        print("[INFO] TTS engine loaded ✓")
+        log.info("TTS engine loaded ✓")
     except Exception as e:
-        print(f"[WARN] TTS unavailable: {e}")
+        log.warning(f"TTS unavailable: {e}")
 
 threading.Thread(target=init_tts, daemon=True).start()
 
