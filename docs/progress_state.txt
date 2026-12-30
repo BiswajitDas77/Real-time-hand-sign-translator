@@ -1,0 +1,32 @@
+--- ASL Hand Sign Model & Full-Stack System Progress ---
+
+CURRENT STATUS: ✅ FULL-STACK APPLICATION COMPLETE (May 2, 2026)
+
+1. Dataset & Model Training:
+   - Location: D:\Hand sign last\Train
+   - Size: 165,670 images, 28 classes (A-Z + Space + Nothing)
+   - Model: MobileNetV2 (pretrained ImageNet, fine-tuned classifier head)
+   - Train Accuracy: 95.87%
+   - Validation Accuracy: 98.99%
+   - Model Output: D:\Hand sign last\asl_mobilenetv2_best.pth (8.9 MB)
+   - Class Indices: D:\Hand sign last\class_indices.json
+
+2. Backend Development (Flask):
+   - Implemented in `backend/app.py`
+   - Image Classification: Uses the trained ASL PyTorch model on `/predict` via Webcam frames.
+   - Buffer Logic: Manages current word and sentence formation via `/buffer`.
+   - AI Predictive Text: Integrated `DistilGPT-2` from Hugging Face for intelligent next-word predictions (`/suggest`).
+   - Text-To-Speech (TTS): Integrated `pyttsx3` to generate audio playback (`/speak`).
+
+3. Frontend Development (React + Vite + Tailwind):
+   - Implemented in `frontend/` directory.
+   - UI: Modern, dark mode, glassmorphic layout.
+   - Camera: Real-time `react-webcam` capturing frames at 1 FPS to prevent backend overload.
+   - Features: Live transcription view, predictive text suggestion buttons, "Commit Letter" button, Backspace, Clear, Space, and Speak controls.
+   - Real-time display of the detected ASL letter and model confidence percentage.
+
+4. Next Steps / How to Run:
+   - Backend: `cd "D:\Hand sign last"`, then `python backend\app.py`
+   - Frontend: `cd "D:\Hand sign last\frontend"`, then `npm run dev`
+   - Access the UI via browser at `http://localhost:5173`
+   - Optionally test standalone inference without the web UI using `test_image.py`
