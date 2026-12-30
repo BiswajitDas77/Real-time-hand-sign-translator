@@ -26,3 +26,7 @@ def backspace(buf):
         words = buf["sentence"].rsplit(" ", 1)
         buf["sentence"] = words[0] if len(words) > 1 else ""
         buf["current_word"] = last[:-1]  # restore minus one char
+
+
+def clear(buf):
+    buf.update(new_buffer())
