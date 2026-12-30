@@ -74,6 +74,22 @@ def load_gpt2():
 # Load GPT-2 in background so server starts fast
 threading.Thread(target=load_gpt2, daemon=True).start()
 
+# ── TTS engine ────────────────────────────────────────────────────────────────
+tts_engine = None
+tts_lock = threading.Lock()
+
+def init_tts():
+    global tts_engine
+    try:
+        import pyttsx3
+        tts_engine = pyttsx3.init()
+        tts_engine.setProperty("rate", 150)
+        print("[INFO] TTS engine loaded ✓")
+    except Exception as e:
+        print(f"[WARN] TTS unavailable: {e}")
+
+threading.Thread(target=init_tts, daemon=True).start()
+
 # ── Buffer state ──────────────────────────────────────────────────────────────
 buffer = {
     "current_word": "",
