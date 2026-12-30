@@ -82,6 +82,8 @@ def load_gpt2():
 threading.Thread(target=load_gpt2, daemon=True).start()
 
 # ── TTS engine ────────────────────────────────────────────────────────────────
+TTS_RATE = 150
+
 tts_engine = None
 tts_lock = threading.Lock()
 
@@ -90,7 +92,7 @@ def init_tts():
     try:
         import pyttsx3
         tts_engine = pyttsx3.init()
-        tts_engine.setProperty("rate", 150)
+        tts_engine.setProperty("rate", TTS_RATE)
         print("[INFO] TTS engine loaded ✓")
     except Exception as e:
         print(f"[WARN] TTS unavailable: {e}")
