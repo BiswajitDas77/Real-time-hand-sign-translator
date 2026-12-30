@@ -31,3 +31,7 @@ Place these in the project root, or set the environment variables:
 
 `POST /predict` with `{"image": "<base64 or data URL>"}` returns `predicted_letter`,
 `confidence` (percent) and `top5`.
+
+
+`GET /buffer` returns `current_word`, `sentence` and `history`.
+`POST /buffer` takes `{"action": "append|space|backspace|clear", "letter": "A"}`.
