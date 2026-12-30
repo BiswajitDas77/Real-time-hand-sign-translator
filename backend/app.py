@@ -213,6 +213,30 @@ def suggest():
         return jsonify({"suggestions": [], "error": str(e)})
 
 
+@app.route("/speak", methods=["POST"])
+def speak():
+    """TTS — returns a WAV file."""
+    data = request.get_json(force=True)
+    text = data.get("text", "")
+    if not text:
+        return jsonify({"error": "No text"}), 400
+
+    # Try pyttsx3 to save to file
+    if tts_engine is not None:
+        try:
+            with tts_lock:
+                tmp = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+                tmp.close()
+                tts_engine.save_to_file(text, tmp.name)
+                tts_engine.runAndWait()
+            return send_file(tmp.name, mimetype="audio/wav",
+                             as_attachment=False, download_name="speech.wav")
+        except Exception as e:
+            return jsonify({"error": f"TTS failed: {e}", "fallback": "browser"}), 500
+
+    return jsonify({"error": "TTS not available", "fallback": "browser"}), 200
+
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
