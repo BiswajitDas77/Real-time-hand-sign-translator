@@ -59,6 +59,10 @@ transform = transforms.Compose([
 ])
 
 # ── GPT-2 for next-word suggestion ───────────────────────────────────────────
+GPT2_NAME = "distilgpt2"
+SUGGEST_CANDIDATES = 20
+MAX_SUGGESTIONS = 3
+
 gpt2_model = None
 gpt2_tokenizer = None
 
@@ -67,8 +71,8 @@ def load_gpt2():
     try:
         from transformers import GPT2LMHeadModel, GPT2Tokenizer
         print("[INFO] Loading DistilGPT-2 …")
-        gpt2_tokenizer = GPT2Tokenizer.from_pretrained("distilgpt2")
-        gpt2_model = GPT2LMHeadModel.from_pretrained("distilgpt2")
+        gpt2_tokenizer = GPT2Tokenizer.from_pretrained(GPT2_NAME)
+        gpt2_model = GPT2LMHeadModel.from_pretrained(GPT2_NAME)
         gpt2_model.eval()
         print("[INFO] DistilGPT-2 loaded ✓")
     except Exception as e:
@@ -207,7 +211,7 @@ def suggest():
         with torch.no_grad():
             outputs = gpt2_model(inputs)
             logits = outputs.logits[:, -1, :]
-            top_k = torch.topk(logits, 20).indices[0]
+            top_k = torch.topk(logits, SUGGEST_CANDIDATES).indices[0]
 
         suggestions = []
         seen = set()
@@ -217,7 +221,7 @@ def suggest():
             if w_lower and w_lower.isalpha() and w_lower not in seen and len(w_lower) > 1:
                 seen.add(w_lower)
                 suggestions.append(word)
-            if len(suggestions) >= 3:
+            if len(suggestions) >= MAX_SUGGESTIONS:
                 break
 
         return jsonify({"suggestions": suggestions})
