@@ -96,6 +96,8 @@ function App() {
 
     try {
       const res = await axios.post(`${API_URL}/speak`, { text: textToSpeak }, { responseType: 'blob' });
+      // The API replies with JSON instead of audio when server TTS is unavailable
+      if (!res.data.type.startsWith('audio')) throw new Error('Server TTS unavailable');
       const audioUrl = URL.createObjectURL(res.data);
       const audio = new Audio(audioUrl);
       audio.play();
