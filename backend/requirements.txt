@@ -1,0 +1,8 @@
+flask>=3.0
+flask-cors
+torch
+torchvision
+Pillow
+transformers
+pyttsx3
+opencv-python
