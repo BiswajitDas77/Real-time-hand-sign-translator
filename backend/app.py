@@ -237,6 +237,16 @@ def speak():
     return jsonify({"error": "TTS not available", "fallback": "browser"}), 200
 
 
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({
+        "status": "ok",
+        "device": str(device),
+        "classes": NUM_CLASSES,
+        "gpt2_ready": gpt2_model is not None,
+        "tts_ready": tts_engine is not None,
+    })
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
