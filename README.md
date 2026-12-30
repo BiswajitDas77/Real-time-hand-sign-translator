@@ -35,3 +35,10 @@ Place these in the project root, or set the environment variables:
 
 `GET /buffer` returns `current_word`, `sentence` and `history`.
 `POST /buffer` takes `{"action": "append|space|backspace|clear", "letter": "A"}`.
+
+
+`POST /suggest` with `{"text": "..."}` returns up to three next-word suggestions.
+
+`POST /speak` with `{"text": "..."}` returns WAV audio.
+
+`GET /health` reports the device, class count and model readiness.
