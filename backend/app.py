@@ -196,7 +196,7 @@ def suggest():
 
     data = get_json_body()
     text = data.get("text", buffer["sentence"])
-    if not text.strip():
+    if not isinstance(text, str) or not text.strip():
         return jsonify({"suggestions": []})
 
     try:
