@@ -55,6 +55,44 @@ transform = transforms.Compose([
                          [0.229, 0.224, 0.225]),
 ])
 
+# ── Routes ────────────────────────────────────────────────────────────────────
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    """Accept a base64-encoded image, return predicted letter + confidence."""
+    data = request.get_json(force=True)
+    img_b64 = data.get("image", "")
+
+    # Strip data-url prefix if present
+    if "," in img_b64:
+        img_b64 = img_b64.split(",", 1)[1]
+
+    try:
+        img_bytes = base64.b64decode(img_b64)
+        img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
+    except Exception as e:
+        return jsonify({"error": f"Bad image: {e}"}), 400
+
+    tensor = transform(img).unsqueeze(0).to(device)
+    with torch.no_grad():
+        out = asl_model(tensor)
+        probs = torch.softmax(out, dim=1)[0]
+
+    top5_vals, top5_idx = probs.topk(5)
+    predictions = []
+    for i in range(5):
+        predictions.append({
+            "letter": idx_to_class[top5_idx[i].item()],
+            "confidence": round(top5_vals[i].item() * 100, 2),
+        })
+
+    return jsonify({
+        "predicted_letter": predictions[0]["letter"],
+        "confidence": predictions[0]["confidence"],
+        "top5": predictions,
+    })
+
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
