@@ -20,6 +20,11 @@ from flask_cors import CORS
 app = Flask(__name__)
 CORS(app)
 
+# ── Paths ─────────────────────────────────────────────────────────────────────
+BASE_DIR   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODEL_PATH = os.path.join(BASE_DIR, "asl_mobilenetv2_best.pth")
+IDX_PATH   = os.path.join(BASE_DIR, "class_indices.json")
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
