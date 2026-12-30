@@ -55,6 +55,13 @@ transform = transforms.Compose([
                          [0.229, 0.224, 0.225]),
 ])
 
+# ── Buffer state ──────────────────────────────────────────────────────────────
+buffer = {
+    "current_word": "",
+    "sentence": "",
+    "history": [],          # list of completed words
+}
+
 # ── Routes ────────────────────────────────────────────────────────────────────
 
 @app.route("/predict", methods=["POST"])
