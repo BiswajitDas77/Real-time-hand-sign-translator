@@ -161,7 +161,7 @@ def update_buffer():
 
     if action == "append":
         letter = data.get("letter", "")
-        if letter and letter not in ("Nothing", "Space"):
+        if isinstance(letter, str) and letter and letter not in ("Nothing", "Space"):
             buffer["current_word"] += letter
 
     elif action == "space":
