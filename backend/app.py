@@ -106,6 +106,23 @@ def get_buffer():
     return jsonify(buffer)
 
 
+@app.route("/buffer", methods=["POST"])
+def update_buffer():
+    """
+    Actions: append, space, backspace, clear
+    Body:  { "action": "append", "letter": "A" }
+    """
+    data = request.get_json(force=True)
+    action = data.get("action", "")
+
+    if action == "append":
+        letter = data.get("letter", "")
+        if letter and letter not in ("Nothing", "Space"):
+            buffer["current_word"] += letter
+
+    return jsonify(buffer)
+
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
