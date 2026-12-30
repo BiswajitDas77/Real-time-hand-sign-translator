@@ -18,6 +18,15 @@ Translates American Sign Language hand signs from a webcam into text.
 The first suggestions can take a few seconds while DistilGPT-2 loads in the background.
 
 
+## ✨ Features
+
+| Feature | What it does |
+| --- | --- |
+| 📷 Live detection | Reads a webcam frame every second and shows the letter and confidence |
+| ✍️ Sentence builder | Commit letters, add spaces, delete or clear |
+| 💡 Suggestions | Offers next words using DistilGPT-2 |
+| 🔊 Speech | Reads the sentence aloud |
+
 ## Setup
 
 ```bash
