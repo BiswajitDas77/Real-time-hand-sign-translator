@@ -120,6 +120,12 @@ def update_buffer():
         if letter and letter not in ("Nothing", "Space"):
             buffer["current_word"] += letter
 
+    elif action == "space":
+        if buffer["current_word"]:
+            buffer["history"].append(buffer["current_word"])
+            buffer["sentence"] += (" " if buffer["sentence"] else "") + buffer["current_word"]
+            buffer["current_word"] = ""
+
     return jsonify(buffer)
 
 
