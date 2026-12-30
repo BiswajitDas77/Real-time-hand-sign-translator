@@ -163,6 +163,40 @@ def update_buffer():
     return jsonify(buffer)
 
 
+@app.route("/suggest", methods=["POST"])
+def suggest():
+    """Next-word prediction using DistilGPT-2."""
+    if gpt2_model is None or gpt2_tokenizer is None:
+        return jsonify({"suggestions": [], "status": "model_loading"})
+
+    data = request.get_json(force=True)
+    text = data.get("text", buffer["sentence"])
+    if not text.strip():
+        return jsonify({"suggestions": []})
+
+    try:
+        inputs = gpt2_tokenizer.encode(text, return_tensors="pt")
+        with torch.no_grad():
+            outputs = gpt2_model(inputs)
+            logits = outputs.logits[:, -1, :]
+            top_k = torch.topk(logits, 20).indices[0]
+
+        suggestions = []
+        seen = set()
+        for idx in top_k:
+            word = gpt2_tokenizer.decode(idx).strip()
+            w_lower = word.lower()
+            if w_lower and w_lower.isalpha() and w_lower not in seen and len(w_lower) > 1:
+                seen.add(w_lower)
+                suggestions.append(word)
+            if len(suggestions) >= 3:
+                break
+
+        return jsonify({"suggestions": suggestions})
+    except Exception as e:
+        return jsonify({"suggestions": [], "error": str(e)})
+
+
 
 # ── Run ───────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
