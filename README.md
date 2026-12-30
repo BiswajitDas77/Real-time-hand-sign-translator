@@ -25,3 +25,9 @@ Place these in the project root, or set the environment variables:
 | `class_indices.json` | `ASL_CLASS_INDEX_PATH` |
 
 `HOST` and `PORT` default to `0.0.0.0` and `5000`.
+
+
+## API
+
+`POST /predict` with `{"image": "<base64 or data URL>"}` returns `predicted_letter`,
+`confidence` (percent) and `top5`.
