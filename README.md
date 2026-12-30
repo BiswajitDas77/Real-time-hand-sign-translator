@@ -21,7 +21,7 @@ python app.py
 
 ## Model files
 
-Place these in the project root, or set the environment variables:
+Both files are included in the project root. To use others, set the environment variables:
 
 | File | Variable |
 | --- | --- |
