@@ -1,7 +1,11 @@
 # ASL Sign Language to Text
 
-Flask backend that recognises ASL letters from images, builds words and sentences,
-suggests the next word and reads text aloud.
+Translates American Sign Language hand signs from a webcam into text.
+
+- **Backend:** Flask, PyTorch (MobileNetV2), DistilGPT-2 next-word suggestions, pyttsx3 speech
+- **Frontend:** React, Vite, Tailwind CSS, react-webcam (not yet in this repository)
+
+The first suggestions can take a few seconds while DistilGPT-2 loads in the background.
 
 
 ## Setup
