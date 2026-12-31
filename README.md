@@ -69,7 +69,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Press Enter to commit a letter and Space to finish a word.
+Open http://localhost:5173. Press Enter to commit a letter, Space to finish a word and Backspace to delete.
 Set `VITE_API_URL` if the backend is not at `http://127.0.0.1:5000`.
 
 ## Model files
